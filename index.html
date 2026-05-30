@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculus in Animal Husbandry: Kedah-Kelantan Cattle Growth</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #111827 0%, #065f46 100%);
+        }
+    </style>
+</head>
+<body class="bg-gray-50 font-sans text-gray-800">
+
+    <header class="gradient-bg text-white py-12 px-6 shadow-lg text-center">
+        <div class="max-w-4xl mx-auto">
+            <span class="bg-emerald-500 text-xs font-bold uppercase px-3 py-1 rounded-full tracking-wider">SFH: Animal Husbandry Technology Application</span>
+            <h1 class="text-3xl md:text-5xl font-extrabold mt-3 tracking-tight">Modeling Cattle Weight Gain Using Derivatives</h1>
+            <p class="mt-4 text-emerald-200 text-sm md:text-base max-w-2xl mx-auto">
+                Visualizing growth rates and marginal weight gain in indigenous Malaysian **Kedah-Kelantan (KK) Beef Cattle** using calculus.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+        
+        <div class="lg:col-span-1 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h2 class="text-xl font-bold text-gray-900 border-b pb-2 mb-3 flex items-center gap-2">
+                    🌾 The Bioscience Scenario
+                </h2>
+                <p class="text-sm text-gray-600 leading-relaxed">
+                    In intensive Malaysian beef production, optimization of feed-to-meat conversion is critical. Indigenous <strong>Kedah-Kelantan (KK)</strong> cattle exhibit distinct, non-linear sigmoidal growth patterns when raised on specialized palm kernel cake (PKC) bypass protein diets. 
+                </p>
+                <p class="text-sm text-gray-600 mt-2 leading-relaxed">
+                    While a standard weight graph shows *how heavy* the animal is, the <strong>first derivative $f'(x)$</strong> tells us the exact **growth rate (kg/month)** at any given lifetime interval. Identifying when this rate peaks allows farm managers to optimize slaughter timelines before feed conversion efficiency decays.
+                </p>
+                <div class="mt-4 text-xs text-gray-400 border-t pt-2">
+                    <strong>Data Source Reference:</strong> Baseline parameters adapted from the <em>Malaysian Agricultural Research and Development Institute (MARDI)</em> growth performance indexes for indigenous beef profiles.
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <h2 class="text-xl font-bold text-gray-900 border-b pb-2 mb-3">
+                    📐 The Mathematical Model
+                </h2>
+                <p class="text-xs text-gray-500 mb-4">
+                    The growth curve from birth to maturity (0 to 24 months) is modeled using a cubic polynomial fit:
+                </p>
+                
+                <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 space-y-4 font-mono text-xs text-emerald-900">
+                    <div>
+                        <span class="block font-bold text-emerald-700 uppercase tracking-wide text-[10px]">Weight Function $f(x)$</span>
+                        <div class="text-sm mt-1 font-semibold text-center">$$f(x) = -0.04x^3 + 1.25x^2 + 4.5x + 15$$</div>
+                        <span class="block text-[10px] text-emerald-600 mt-1">*Where $x$ is age in months, and $f(x)$ is weight in kg.*</span>
+                    </div>
+                    
+                    <hr class="border-emerald-200">
+                    
+                    <div>
+                        <span class="block font-bold text-emerald-700 uppercase tracking-wide text-[10px]">Instantaneous Growth Rate Function $f'(x)$</span>
+                        <div class="text-sm mt-1 font-semibold text-center">$$f'(x) = -0.12x^2 + 2.5x + 4.5$$</div>
+                        <span class="block text-[10px] text-emerald-600 mt-1">*Calculated using the power rule: $\frac{d}{dx}[x^n] = nx^{n-1}$*</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-2 space-y-6">
+            
+            <div class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-4 mb-2 border-b border-gray-100">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-900">Interactive Growth Profile</h2>
+                        <p class="text-xs text-gray-500">Click anywhere on the chart line to calculate the exact derivative at that point.</p>
+                    </div>
+                    <div class="mt-2 sm:mt-0 text-[11px] font-medium text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-md self-start">
+                        📍 Target Segment: 0 - 24 Months
+                    </div>
+                </div>
+
+                <div class="relative h-[320px] w-full">
+                    <canvas id="growthChart"></canvas>
+                </div>
+            </div>
+
+            <div id="calc-panel" class="bg-gray-900 text-white p-6 rounded-2xl shadow-inner transition-all duration-300 border-l-8 border-gray-500">
+                <div id="calc-prompt" class="text-center py-4 text-gray-400 text-sm">
+                    💡 <span class="font-medium text-gray-300">Interactive Analytics Panel:</span> Click any data node on the line chart above to apply the derivative formula.
+                </div>
+                
+                <div id="calc-result" class="hidden space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs uppercase tracking-wider text-emerald-400 font-bold">Selected Node Profile</span>
+                            <h3 class="text-2xl font-black mt-0.5" id="res-age">Age: 0 Months</h3>
+                        </div>
+                        <div class="flex gap-4">
+                            <div class="bg-gray-800 px-4 py-2 rounded-xl text-center min-w-[100px]">
+                                <span class="block text-[10px] text-gray-400 uppercase">Total Weight</span>
+                                <span class="text-base font-bold text-gray-100" id="res-weight">0 kg</span>
+                            </div>
+                            <div class="bg-emerald-950 px-4 py-2 rounded-xl text-center min-w-[120px] border border-emerald-800">
+                                <span class="block text-[10px] text-emerald-400 uppercase font-bold">Derivative $f'(x)$</span>
+                                <span class="text-lg font-black text-emerald-300" id="res-rate">0.00 kg/mo</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-gray-800 p-3.5 rounded-xl border border-gray-700">
+                        <span class="block text-xs font-bold text-emerald-400 uppercase tracking-wide mb-1">Calculus Operation Proof</span>
+                        <code class="text-xs text-gray-300 block font-mono" id="res-proof">
+                            f'(x) = -0.12(x)^2 + 2.5(x) + 4.5
+                        </code>
+                    </div>
+
+                    <div class="pt-2">
+                        <span class="block text-xs font-bold text-gray-400 uppercase tracking-wide">Layman Interpretation</span>
+                        <p class="text-sm mt-1 text-gray-200 leading-relaxed italic" id="res-interpretation">
+                            Select a point.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center py-8 text-xs text-gray-400 border-t border-gray-200 mt-12">
+        Animal Husbandry Technology • Interactive Derivative Lab Case Study
+    </footer>
+
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+            svg: { fontCache: 'global' }
+        };
+    </script>
+    <script type="text/javascript" id="MathJax-script" async
+      src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js">
+    </script>
+
+    <script>
+        // Generate realistic time data (0 to 24 months)
+        const labels = [];
+        const weightData = [];
+        const rateData = [];
+
+        // f(x) = -0.04x^3 + 1.25x^2 + 4.5x + 15
+        function getWeight(x) {
+            return (-0.04 * Math.pow(x, 3)) + (1.25 * Math.pow(x, 2)) + (4.5 * x) + 15;
+        }
+
+        // f'(x) = -0.12x^2 + 2.5x + 4.5
+        function getDerivative(x) {
+            return (-0.12 * Math.pow(x, 2)) + (2.5 * x) + 4.5;
+        }
+
+        for (let x = 0; x <= 24; x++) {
+            labels.push(x);
+            weightData.push(parseFloat(getWeight(x).toFixed(2)));
+            rateData.push(parseFloat(getDerivative(x).toFixed(2)));
+        }
+
+        // Initialize Chart.js
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        const growthChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Cattle Weight f(x) (kg)',
+                    data: weightData,
+                    borderColor: '#059669',
+                    borderWidth: 3,
+                    backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                    fill: true,
+                    tension: 0.3,
+                    pointBackgroundColor: '#059669',
+                    pointHoverRadius: 8,
+                    pointHoverBackgroundColor: '#34d399'
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { font: { weight: 'bold' } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            label: function(context) {
+                                return ` Weight: ${context.parsed.y} kg (Click for growth rate)`;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: {
+                            display: true,
+                            text: 'Animal Age (Months)',
+                            font: { weight: 'bold' }
+                        }
+                    },
+                    y: {
+                        title: {
+                            display: true,
+                            text: 'Live Weight (kg)',
+                            font: { weight: 'bold' }
+                        },
+                        suggestedMax: 350
+                    }
+                },
+                // Trigger dynamic interactions on click
+                onClick: (event, activeElements) => {
+                    if (activeElements.length > 0) {
+                        const index = activeElements[0].index;
+                        const age = labels[index];
+                        const weight = weightData[index];
+                        const rate = rateData[index];
+                        
+                        updateAnalysisPanel(age, weight, rate);
+                    }
+                }
+            }
+        });
+
+        // Update the dynamic evaluation layout
+        function updateAnalysisPanel(age, weight, rate) {
+            const prompt = document.getElementById('calc-prompt');
+            const result = document.getElementById('calc-result');
+            const panel = document.getElementById('calc-panel');
+
+            // Hide instruction placeholder
+            prompt.classList.add('hidden');
+            result.classList.remove('hidden');
+
+            // Update color accents dynamically based on growth stage
+            panel.className = "bg-gray-900 text-white p-6 rounded-2xl shadow-inner transition-all duration-300 border-l-8 " + 
+                (age <= 8 ? "border-blue-500" : age <= 16 ? "border-emerald-500" : "border-amber-500");
+
+            // Text insertion
+            document.getElementById('res-age').innerText = `Age: ${age} Months`;
+            document.getElementById('res-weight').innerText = `${weight} kg`;
+            document.getElementById('res-rate').innerText = `${rate.toFixed(2)} kg/mo`;
+            
+            // Formula visualization strings
+            document.getElementById('res-proof').innerText = 
+                `f'(${age}) = -0.12(${age})² + 2.5(${age}) + 4.5 = ${rate.toFixed(2)} kg/month`;
+
+            // Generation of contextual layman biological interpretations
+            let interpretation = "";
+            if (age <= 5) {
+                interpretation = `At ${age} months old, this calf is in its early post-weaning developmental phase. The positive derivative of ${rate} kg/month confirms that weight gain acceleration is climbing rapidly due to initial muscle and skeletal frame expansion.`;
+            } else if (age > 5 && age <= 12) {
+                interpretation = `At ${age} months, the growth rate is approaching or sitting at its peak performance window (${rate} kg/month). Feed conversion performance is highly lucrative right now; your animal is storing lean tissue at maximum efficiency.`;
+            } else if (age > 12 && age <= 18) {
+                interpretation = `At ${age} months, notice that while the absolute weight (${weight} kg) is high, the derivative has decelerated to ${rate} kg/month. The animal's biology is shifting from muscle accumulation to fat deposition. Profit efficiency per kg of feed begins to narrow here.`;
+            } else {
+                interpretation = `At ${age} months, the animal is approaching structural maturity. The growth rate has fallen to a minimal ${rate} kg/month. Holding the animal longer on feed generates diminishing returns—this indicates the optimal baseline commercial market readiness window.`;
+            }
+            document.getElementById('res-interpretation').innerText = interpretation;
+        }
+    </script>
+</body>
+</html>
